@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  /* Palet Warna Pack In (Figma: 01 - Design System) */
+  --color-brand-dark: #14452F;
+  --color-brand-hover: #0E3322;
+  --color-brand-lime: #7ED957;
+  --color-brand-soft: #EAF8E4;
+  --color-kraft: #C49A6C;
+  --color-bg-main: #F9FAF8;
+  --color-line: #E2E8E1;
+  --color-ink: #11241B;
+  --color-muted: #4F6358;
+
+  --shadow-card: 0 10px 30px -4px rgb(17 36 27 / 0.06);
+  --shadow-lift: 0 18px 40px -8px rgb(17 36 27 / 0.12);
+  --shadow-float: 0 12px 28px rgb(20 69 47 / 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-main);
+  color: var(--color-ink);
+}
+
+@layer base {
+  section[id] {
+    scroll-margin-top: 2.5rem;
+  }
+  @media (min-width: 64rem) {
+    section[id] {
+      scroll-margin-top: 2rem;
+    }
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-lime);
+    outline-offset: 2px;
+  }
+}
+
+/* Liquid glass */
+.glass-nav {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(247 247 247 / 0.42));
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgb(226 232 225 / 0.9);
+  box-shadow:
+    0 10px 30px -10px rgb(17 36 27 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+.glass-pill {
+  background: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.78));
+  border: 1px solid rgb(255 255 255 / 0.95);
+  box-shadow:
+    0 6px 16px -6px rgb(20 69 47 / 0.35),
+    0 0 0 1px rgb(20 69 47 / 0.06),
+    inset 0 -2px 6px rgb(126 217 87 / 0.18),
+    inset 0 1px 0 #fff;
+}
+
+.range {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--color-brand-lime) var(--fill), var(--color-line) var(--fill));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-brand-dark);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgb(17 36 27 / 0.25);
+}
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-brand-dark);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgb(17 36 27 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
